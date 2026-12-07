@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Support | Agent Control Console</title>
+  <link rel="stylesheet" href="css/agent.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <nav class="agent-navbar">
+    <div class="nav-brand">
+      <span>🛡️ Apex Support Center</span>
+      <span class="brand-badge">Agent Console</span>
+    </div>
+
+    <div class="agent-profile">
+      <div class="status-badge">
+        <span class="dot"></span>
+        <span>Online & Accepting Inquiries</span>
+      </div>
+      <div style="font-size: 13px; font-weight: 600;">Agent Sarah</div>
+    </div>
+  </nav>
+
+  <!-- Main Multi-Panel Workspace -->
+  <div class="agent-workspace">
+    
+    <!-- Left Column: Chats & Queue Triage -->
+    <aside class="agent-sidebar">
+      <div class="sidebar-tabs">
+        <button id="tab-queue" class="tab-btn active">
+          Queue <span id="count-queue" class="badge-count">0</span>
+        </button>
+        <button id="tab-active" class="tab-btn">
+          Active <span id="count-active" class="badge-count" style="background: #3b82f6;">0</span>
+        </button>
+        <button id="tab-resolved" class="tab-btn">
+          Resolved
+        </button>
+      </div>
+
+      <ul id="session-list" class="session-list">
+        <!-- Sessions rendered dynamically -->
+      </ul>
+    </aside>
+
+    <!-- Center Column: Active Conversation Stream -->
+    <main class="agent-chat-main">
+      <div class="chat-topbar">
+        <div class="topbar-customer-info">
+          <h3 id="active-customer-name">Select a Conversation</h3>
+          <span id="active-session-subtitle">Choose an incoming ticket from the sidebar</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="btn-claim-chat" class="btn-action" style="display: none; background: #2563eb; border-color: #2563eb;">⚡ Claim Inquiry</button>
+          <button id="btn-resolve-chat" class="btn-action btn-resolve" style="display: none;">✓ Resolve Chat</button>
+        </div>
+      </div>
+
+      <div id="agent-messages-box" class="agent-messages-container">
+        <div style="text-align: center; color: #64748b; margin-top: 40px; font-size: 14px;">
+          Select or claim an incoming customer session on the left to start real-time messaging.
+        </div>
+      </div>
+
+      <div class="agent-bottom-bar">
+        <!-- Canned Quick Responses Toolbar -->
+        <div id="canned-chips-container" class="canned-chips">
+          <!-- Canned response shortcut pills rendered dynamically -->
+        </div>
+
+        <div class="agent-input-row">
+          <input type="text" id="agent-message-input" placeholder="Type a response or click a canned reply chip above..." autocomplete="off">
+          <button id="agent-send-btn" class="btn-action" style="background: #3b82f6; border-color: #3b82f6;">Send</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Column: Customer & E-Commerce Order Context -->
+    <aside class="agent-context-panel">
+      <div class="context-card">
+        <h4>Customer Profile</h4>
+        <div class="context-item">
+          <span class="context-label">Name:</span>
+          <span id="context-customer-name" style="font-weight: 600;">—</span>
+        </div>
+        <div class="context-item">
+          <span class="context-label">Email:</span>
+          <span id="context-customer-email">—</span>
+        </div>
+        <div class="context-item">
+          <span class="context-label">Order Ref:</span>
+          <span id="context-customer-order" style="color: #38bdf8; font-weight: 600;">—</span>
+        </div>
+        <div class="context-item">
+          <span class="context-label">Session:</span>
+          <span id="context-session-status">—</span>
+        </div>
+      </div>
+
+      <div class="context-card">
+        <h4>Storefront Context</h4>
+        <div class="context-item">
+          <span class="context-label">Store:</span>
+          <span>Apex Storefront</span>
+        </div>
+        <div class="context-item">
+          <span class="context-label">VIP Tier:</span>
+          <span style="color: #fbbf24;">Gold Member</span>
+        </div>
+        <div class="context-item">
+          <span class="context-label">Cart Total:</span>
+          <span>$249.00 (1 item)</span>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/agent.js"></script>
+</body>
+</html>

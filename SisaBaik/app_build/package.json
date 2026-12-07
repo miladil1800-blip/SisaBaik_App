@@ -1,0 +1,26 @@
+{
+  "name": "ecommerce-support-chat",
+  "version": "1.0.0",
+  "description": "Fast, real-time customer support chat application for e-commerce websites",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node test.js"
+  },
+  "keywords": [
+    "chat",
+    "customer-support",
+    "ecommerce",
+    "socket.io",
+    "real-time",
+    "express"
+  ],
+  "author": "Full-Stack Engineer (@engineer)",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Store | Premium Lifestyle & Electronics</title>
+  <link rel="stylesheet" href="css/widget.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+
+    /* Storefront Header */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      color: #4f46e5;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #475569;
+      font-weight: 500;
+      font-size: 14px;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover {
+      color: #4f46e5;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-agent-link {
+      background: #eff6ff;
+      color: #2563eb;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #bfdbfe;
+      transition: all 0.2s;
+    }
+
+    .btn-agent-link:hover {
+      background: #dbeafe;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      color: white;
+      padding: 50px 24px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #c7d2fe;
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* Product Grid */
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-img {
+      height: 180px;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+
+    .product-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-category {
+      font-size: 12px;
+      color: #64748b;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .product-name {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .product-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-cart {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-cart:hover {
+      background: #4338ca;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Storefront Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <span>⚡ ApexStore</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Electronics</a></li>
+        <li><a href="#">Lifestyle</a></li>
+        <li><a href="#">Track Order</a></li>
+      </ul>
+      <div class="nav-actions">
+        <!-- Shortcut to open Agent Console in new tab for testing/demo -->
+        <a href="/agent.html" target="_blank" class="btn-agent-link">🎧 Open Agent Console</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <span class="hero-badge">Special Summer Promo: Code SAVE15</span>
+    <h1>Ultra-Fast Electronics & Accessories</h1>
+    <p>Enjoy free 2-day delivery on all orders over $50. Have questions about a purchase or tracking an existing
+      shipment? Our real-time support team is standing by!</p>
+  </section>
+
+  <!-- Featured Catalog -->
+  <main class="container">
+    <div class="section-title">
+      <h2>Featured Products</h2>
+      <span style="font-size: 14px; color: #64748b;">(Click bottom-right badge to chat with Customer Support)</span>
+    </div>
+
+    <div class="product-grid">
+      <!-- Item 1 -->
+      <div class="product-card">
+        <div class="product-img">🎧</div>
+        <div class="product-body">
+          <span class="product-category">Audio</span>
+          <h3 class="product-name">Apex Pro ANC Headphones</h3>
+          <p style="font-size: 13px; color: #64748b; margin-bottom: 12px;">Active noise cancellation with 40-hour
+            ultra-long battery life.</p>
+          <div class="product-price">
+            <span>$249.00</span>
+            <button class="btn-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="product-card">
+        <div class="product-img">⌚</div>
+        <div class="product-body">
+          <span class="product-category">Wearables</span>
+          <h3 class="product-name">Apex Horizon Smartwatch</h3>
+          <p style="font-size: 13px; color: #64748b; margin-bottom: 12px;">AMOLED display with continuous ECG and
+            fitness monitoring.</p>
+          <div class="product-price">
+            <span>$199.00</span>
+            <button class="btn-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="product-card">
+        <div class="product-img">⌨️</div>
+        <div class="product-body">
+          <span class="product-category">Peripherals</span>
+          <h3 class="product-name">Tactile Mechanical Keyboard</h3>
+          <p style="font-size: 13px; color: #64748b; margin-bottom: 12px;">Hot-swappable wireless RGB switches
+            engineered for productivity.</p>
+          <div class="product-price">
+            <span>$129.00</span>
+            <button class="btn-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="product-card">
+        <div class="product-img">💻</div>
+        <div class="product-body">
+          <span class="product-category">Computers</span>
+          <h3 class="product-name">Apex Ultra Slim Laptop Stand</h3>
+          <p style="font-size: 13px; color: #64748b; margin-bottom: 12px;">Precision-machined aircraft-grade aluminum
+            portable ergonomic mount.</p>
+          <div class="product-price">
+            <span>$49.00</span>
+            <button class="btn-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================================ -->
+  <!-- REAL-TIME CUSTOMER SUPPORT CHAT WIDGET       -->
+  <!-- ============================================ -->
+
+  <!-- Floating Launcher Button -->
+  <button id="chat-launcher-btn" class="chat-launcher-btn" title="Chat with Customer Support">
+    💬
+    <div id="chat-launcher-badge" class="chat-launcher-badge" style="display: none;">0</div>
+  </button>
+
+  <!-- Chat Widget Popup Window -->
+  <div id="chat-widget-container" class="chat-widget-container hidden">
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-header-avatar">🎧</div>
+        <div>
+          <h4 class="chat-header-title">Apex Live Support</h4>
+          <div class="chat-header-status">
+            <span class="chat-status-dot"></span>
+            <span id="header-agent-status">Agents Online</span>
+          </div>
+        </div>
+      </div>
+      <button id="chat-close-btn" class="chat-header-close" aria-label="Close Chat">✕</button>
+    </div>
+
+    <!-- Step 1: Pre-Chat Intake Form -->
+    <div id="pre-chat-view" class="pre-chat-form">
+      <div style="text-align: center; margin-bottom: 8px;">
+        <h3 style="font-size: 18px; font-weight: 700; color: #1e293b; margin-bottom: 6px;">How can we help today?</h3>
+        <p style="font-size: 13px; color: #64748b;">Please enter your details to connect with a support specialist.</p>
+      </div>
+
+      <form id="pre-chat-form">
+        <div class="form-group">
+          <label for="pre-name">Your Full Name *</label>
+          <input type="text" id="pre-name" placeholder="e.g. Alex Johnson" required value="Alex Johnson">
+        </div>
+
+        <div class="form-group">
+          <label for="pre-email">Email Address</label>
+          <input type="email" id="pre-email" placeholder="alex@example.com" value="alex@example.com">
+        </div>
+
+        <div class="form-group">
+          <label for="pre-order">Order ID (Optional)</label>
+          <input type="text" id="pre-order" placeholder="e.g. ORD-98214" value="ORD-98214">
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-top: 8px;">Start Live Chat</button>
+      </form>
+    </div>
+
+    <!-- Step 2: Active Real-Time Chat Stream -->
+    <div id="active-chat-view" style="display: none; flex-direction: column; flex: 1; height: 100%; overflow: hidden;">
+      <div id="chat-messages" class="chat-messages">
+        <!-- Message bubbles appended here dynamically -->
+      </div>
+
+      <!-- Typing Indicator -->
+      <div id="typing-indicator" class="typing-indicator" style="display: none; margin: 0 16px 8px;">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <span style="margin-left: 6px;">Support is typing...</span>
+      </div>
+
+      <!-- Input Bar -->
+      <div class="chat-input-bar">
+        <input type="text" id="chat-input" placeholder="Type your message here..." autocomplete="off">
+        <button id="chat-send-btn" class="chat-send-btn" title="Send Message">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real-Time Socket.io Client Library -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Widget Client Logic -->
+  <script src="js/widget.js"></script>
+</body>
+
+</html>
